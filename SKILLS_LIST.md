@@ -35,32 +35,30 @@
 | **learning** | 學習教練：專注於加速學習、記憶與技能習得。 | [learning.txt](./gem/learning.txt) |
 | **thinking** | 思維戰略家：專注於第一性原理、邏輯批判與結構化思考。 | [thinking.txt](./gem/thinking.txt) |
 | **video-design** | 影片設計與自動化：專注於 Remotion 程式化影片生成與宣傳圖影。 | [video-design.txt](./gem/video-design.txt) |
+| **designing-your-work-life** | 職場與人生設計教練：基於《設計你的工作和人生》的職涯重構指引。 | [designing-your-work-life.txt](./gem/designing-your-work-life.txt) |
+| **dopamine-nation** | 身心平衡與戒癮顧問：基於《多巴胺國度》的成癮科學與自我約束策略。 | [dopamine-nation.txt](./gem/dopamine-nation.txt) |
+| **how-to-read-a-book** | 主動閱讀引導師：基於《如何閱讀一本書》的檢視、分析與主題閱讀法。 | [how-to-read-a-book.txt](./gem/how-to-read-a-book.txt) |
 
 ## 💻 開發開發 (Development)
 
 ### 前端與規約 (Frontend & Conventions)
 | 技能名稱 | 中文說明 | 檔案連結 |
 | :--- | :--- | :--- |
-| **firstsun-dev-conventions** | Firstsun 專案的綜合開發規範 (Astro, React, Cloudflare)，包含後端、樣式、i18n 與測試。 | [SKILL.md](./custom/develop/firstsun-dev-conventions/SKILL.md) |
-| **astro-cloudflare-backend** | 使用 D1, Drizzle ORM 與 Astro Actions 構建 Astro/Cloudflare 後端的最佳實踐。 | [SKILL.md](./custom/develop/astro-cloudflare-backend/SKILL.md) |
-| **astro-scss-best-practices** | 在 Astro 專案中使用 SCSS Modules 與設計令牌的樣式最佳實踐。 | [SKILL.md](./custom/develop/astro-scss-best-practices/SKILL.md) |
+| **firstsun-dev-conventions** | Firstsun 專案的權威綜合開發規範 (Astro, React, Cloudflare)，整合 D1/Drizzle ORM/Astro Actions/OpenAPI 後端、SCSS Modules 與設計令牌樣式、i18n 與測試標準。 | [SKILL.md](./custom/develop/firstsun-dev-conventions/SKILL.md) |
 | **frontend-design** | 創作具備高品質設計感的生產級前端介面。 | [SKILL.md](./external/develop/frontend/frontend-design/SKILL.md) |
 | **react** | 將 JSON 規格轉換為 React 組件的渲染器。 | [SKILL.md](./external/develop/frontend/react/SKILL.md) |
 | **react-best-practices** | 撰寫或閱讀 React 組件時的最佳實踐指南。 | [SKILL.md](./external/develop/frontend/react-best-practices/SKILL.md) |
 | **vercel-react-best-practices** | Vercel 工程團隊提供的 React/Next.js 效能最佳化指南。 | [SKILL.md](./external/develop/frontend/vercel-react-best-practices/SKILL.md) |
 | **best-practices** | 現代網頁開發的安全性、相容性與程式碼品質標準。 | [SKILL.md](./external/develop/frontend/best-practices/SKILL.md) |
-| **design-taste-frontend** | 反「Slop（水代碼）」前端開發，針對登陸頁、作品集及重新設計提供優質無範本的介面與設計系統。 | [SKILL.md](./external/develop/frontend/design-taste-frontend/SKILL.md) |
 | **design-taste-frontend-v1** | 原始 v1 taste-skill，用於向後相容。 | [SKILL.md](./external/develop/frontend/design-taste-frontend-v1/SKILL.md) |
 | **gpt-taste** | 精英級 UX/UI 與高級 GSAP 動畫工程，強制執行佈局隨機化、ScrollTrigger 滾動觸發及寬鬆版式。 | [SKILL.md](./external/develop/frontend/gpt-taste/SKILL.md) |
 | **high-end-visual-design** | 頂尖機構級 UI/UX 設計與動畫，定義字體、間距、陰影等，避免廉價 AI 設計默認值。 | [SKILL.md](./external/develop/frontend/high-end-visual-design/SKILL.md) |
-| **image-to-code** | 視覺優先的網頁設計與代碼實現，先生成設計參考圖再轉化為精確前端代碼。 | [SKILL.md](./external/develop/frontend/image-to-code/SKILL.md) |
 | **industrial-brutalist-ui** | 工業粗獷主義與戰術遙測介面工程，融合瑞士排版、製造手冊與復古終端美學。 | [SKILL.md](./external/develop/frontend/industrial-brutalist-ui/SKILL.md) |
 | **minimalist-ui** | 極簡主義與社論風格介面，採用暖單色調調色板與扁平 Bento 格局。 | [SKILL.md](./external/develop/frontend/minimalist-ui/SKILL.md) |
 | **redesign-existing-projects** | 現有網頁與應用的重構設計與升級，識別並消除通用 AI 模式，提升介面質感。 | [SKILL.md](./external/develop/frontend/redesign-existing-projects/SKILL.md) |
 | **sleek-design-mobile-apps** | 行動應用設計與 UI 實現，支持與 Sleek 專案對接（建立畫面、互動與列出專案）。 | [SKILL.md](./external/develop/frontend/sleek-design-mobile-apps/SKILL.md) |
 | **stitch-design-taste** | Google Stitch 語意設計系統，生成適用於 Stitch 畫面生成的 DESIGN.md 設計規範。 | [SKILL.md](./external/develop/frontend/stitch-design-taste/SKILL.md) |
 | **visual-design-foundations** | 提供對比、對齊、重複、親密性（C.R.A.P. 原則）、色彩學與排版布局等視覺設計的核心基礎規範。 | [SKILL.md](./external/develop/frontend/visual-design-foundations/SKILL.md) |
-| **tailwind-css-patterns** | 包含許多熱門的 Tailwind CSS 設計樣式與佈局，能快速套用現代化網頁的設計模式。 | [SKILL.md](./external/develop/frontend/tailwind-css-patterns/SKILL.md) |
 | **ui-animation** | 針對 UI 元件互動（如按鈕懸停、彈出視窗、列表加載等）設計自然流暢的微動效。 | [SKILL.md](./external/develop/frontend/ui-animation/SKILL.md) |
 | **threejs-animation** | 專門用於 WebGL/Three.js 的 3D 視覺場景建模與 3D 動畫設計。 | [SKILL.md](./external/develop/frontend/threejs-animation/SKILL.md) |
 
@@ -76,7 +74,6 @@
 | **workers-best-practices** | Cloudflare Workers 生產環境最佳實踐與程式碼審查。 | [SKILL.md](./custom/develop/workers-best-practices/SKILL.md) |
 | **d1-drizzle-schema** | Drizzle ORM 於 D1 上的欄位設計模式與遷移流程。 | [SKILL.md](./custom/develop/d1-drizzle-schema/SKILL.md) |
 | **cloudflare** | Cloudflare 全方位服務管理，涵蓋 Workers, KV, R2, D1, AI 與安全性配置。 | [SKILL.md](./external/develop/devops/cloudflare/SKILL.md) |
-| **windmill-rust-backend** | Windmill 後端 Rust 編碼規範，撰寫或修改 backend/ 目錄下的 Rust 程式碼時必用。 | [SKILL.md](./external/develop/windmill-rust-backend/SKILL.md) |
 
 ### 運維、架構與工具 (DevOps, Architecture & Tools)
 | 技能名稱 | 中文說明 | 檔案連結 |
@@ -113,10 +110,6 @@
 | **openspec-bulk-archive-change** | 批次封存多個完成的 changes，並處理規格衝突。 | [SKILL.md](./external/develop/openspec/openspec-bulk-archive-change/SKILL.md) |
 | **openspec-explore** | 在 change 前或進行中探索想法、問題與需求的唯讀思考模式。 | [SKILL.md](./external/develop/openspec/openspec-explore/SKILL.md) |
 | **openspec-onboard** | 透過真實 codebase 工作引導完成第一個 OpenSpec 流程循環。 | [SKILL.md](./external/develop/openspec/openspec-onboard/SKILL.md) |
-| **draft-openspec-docs** | 與使用者逐段規劃及撰寫 OpenSpec 文件頁面。 | [SKILL.md](./external/develop/openspec/draft-openspec-docs/SKILL.md) |
-| **write-openspec-docs** | 依 OpenSpec 文件風格撰寫或修訂使用者文件。 | [SKILL.md](./external/develop/openspec/write-openspec-docs/SKILL.md) |
-| **verify-openspec-docs** | 以全新上下文重新執行指令及比對原始碼，事實查核 OpenSpec 文件。 | [SKILL.md](./external/develop/openspec/verify-openspec-docs/SKILL.md) |
-| **release-openspec** | 執行 OpenSpec 專案本身的可恢復發版流程與 GitHub release 檢查。 | [SKILL.md](./external/develop/openspec/release-openspec/SKILL.md) |
 
 ### 🛡️ 安全 (Security)
 | 技能名稱 | 中文說明 | 檔案連結 |
@@ -129,9 +122,7 @@
 ## ✍️ 內容創作 (Writing)
 | 技能名稱 | 中文說明 | 檔案連結 |
 | :--- | :--- | :--- |
-| **blog-master** | 全方位部落格管理：包含中文潤稿優化 (GEO 標準) 與自動化中翻英翻譯。 | [SKILL.md](./custom/writing/blog-master/SKILL.md) |
-| **polish-blog** | 潤飾與完善 Astro 部落格的中文文章，處理語言流暢度、參考連結與 SEO 屬性。 | [SKILL.md](./custom/writing/polish-blog/SKILL.md) |
-| **translate-blog** | 部落格文章中翻英：將中文文章翻譯為英文，自動轉換 frontmatter 欄位並鏡像儲存至對應目錄。 | [SKILL.md](./custom/writing/translate-blog/SKILL.md) |
+| **blog-master** | Firstsun 部落格全流程管理：1) 中文潤稿與收尾（語言流暢度、品牌語氣、參考連結查證、SEO/GEO 屬性，確認後套用）；2) 中翻英鏡像翻譯（轉換 frontmatter 欄位與標題前綴並儲存至 `blog/en/`）。 | [SKILL.md](./custom/writing/blog-master/SKILL.md) |
 
 ## 💜 Obsidian 知識管理 (Obsidian Management)
 | 技能名稱 | 中文說明 | 檔案連結 |
@@ -149,9 +140,6 @@
 | **remotion-marketing-automation** | 自動化產生 Blog 與 Web App 的宣傳圖影（OG Images, Feature Previews）。 | [SKILL.md](./custom/video-design/remotion-marketing-automation/SKILL.md) |
 | **ai-video-generation** | 透過 RunComfy CLI 生成與編輯 AI 影片，支援多種模型路由（HappyHorse, Wan, Kling, Seedance 等）。 | [SKILL.md](./external/video-design/ai-video-generation/SKILL.md) |
 | **ckm:banner-design** | 多格式創意橫幅 (Banner) 設計系統，支援社群媒體、廣告、網頁與印刷橫幅。 | [SKILL.md](./external/video-design/ckm-banner-design/SKILL.md) |
-| **brandkit** | 精英級品牌標識與視覺系統設計，適用於極簡、科技、豪華等風格的 Logo、 identity 系統及品牌指南。 | [SKILL.md](./external/video-design/brandkit/SKILL.md) |
-| **imagegen-frontend-mobile** | 用於創建高品質原生行動端畫面概念的圖像生成指南，注重層次、排版與一致性。 | [SKILL.md](./external/video-design/imagegen-frontend-mobile/SKILL.md) |
-| **imagegen-frontend-web** | 用於生成高品質網頁設計參考圖的圖像生成指南，支援單一色調及分段圖像生成。 | [SKILL.md](./external/video-design/imagegen-frontend-web/SKILL.md) |
 | **hyperframes-animation** | 專注於設計精美的網頁 CSS/GSAP 動效與轉場動畫，適合製作引人注目的動態元件。 | [SKILL.md](./external/video-design/hyperframes-animation/SKILL.md) |
 | **chart-visualization** | 基於 AntV 的數據視覺化最佳實踐，指導 AI 如何設計既好看又清晰的圖表。 | [SKILL.md](./external/video-design/chart-visualization/SKILL.md) |
 
@@ -176,12 +164,10 @@
 ## 🏥 健康管理 (Health Management)
 | 技能名稱 | 中文說明 | 檔案連結 |
 | :--- | :--- | :--- |
-| **healthkit** | Apple HealthKit API 參考：查詢健康數據、鍛鍊紀錄與讀寫權限。 | [SKILL.md](./external/health/healthkit/SKILL.md) |
 | **nutritional-specialist** | 專業營養專家，提供飲食建議與飲食計畫。 | [SKILL.md](./external/health/nutritional-specialist/SKILL.md) |
 | **rp-diet** | 基於科學的飲食與運動管理工具。 | [SKILL.md](./external/health/rp-diet/SKILL.md) |
 | **fitness-coach** | 個人健身教練，提供運動指導與計畫。 | [SKILL.md](./external/health/fitness-coach/SKILL.md) |
 | **workout-program-designer** | 針對不同目標設計客製化運動訓練菜單。 | [SKILL.md](./external/health/workout-program-designer/SKILL.md) |
-| **rem-sleep** | 睡眠品質優化與恢復建議。 | [SKILL.md](./external/health/rem-sleep/SKILL.md) |
 | **mental-health-psychoeducation** | 心理健康教育與壓力管理建議。 | [SKILL.md](./external/health/mental-health-psychoeducation/SKILL.md) |
 | **dopamine-nation** | 安娜·蘭布克《多巴胺國度》萃取的成癮科學與身心平衡框架。 | [SKILL.md](./custom/books/dopamine-nation/SKILL.md) |
 
@@ -200,29 +186,29 @@
 
 | Marketplace / Plugin | 說明 | 內含技能 | 檔案連結 |
 | :--- | :--- | :--- | :--- |
-| **firstsun-external** (marketplace) | 供 ChatGPT/Codex 與 Claude Code 共用匯入的第三方 skills marketplace。 | 86 個 | [.agents/plugins/marketplace.json](./.agents/plugins/marketplace.json) ・ [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) |
+| **firstsun-external** (marketplace) | 供 ChatGPT/Codex 與 Claude Code 共用匯入的第三方 skills marketplace。 | 73 個 | [.agents/plugins/marketplace.json](./.agents/plugins/marketplace.json) ・ [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) |
 
 ### 🛠️ Build
 
 | Plugin | 說明 | 內含技能 | 檔案連結 |
 | :--- | :--- | :--- | :--- |
 | **agent-toolkit** | Agent 框架、提示技巧與結構化推理等第三方技能。 | 13 個 | [plugin.json](./plugins/agent-toolkit/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/agent-toolkit/.claude-plugin/plugin.json)） |
-| **software-delivery** | 程式品質、DevOps、安全、i18n 與後端工程等第三方技能。 | 16 個 | [plugin.json](./plugins/software-delivery/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/software-delivery/.claude-plugin/plugin.json)） |
-| **spec-driven-development** | OpenSpec 規格驅動工作流相關第三方技能。 | 16 個 | [plugin.json](./plugins/spec-driven-development/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/spec-driven-development/.claude-plugin/plugin.json)） |
+| **software-delivery** | 程式品質、DevOps、安全、i18n 與後端工程等第三方技能。 | 15 個 | [plugin.json](./plugins/software-delivery/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/software-delivery/.claude-plugin/plugin.json)） |
+| **spec-driven-development** | OpenSpec 規格驅動工作流相關第三方技能。 | 12 個 | [plugin.json](./plugins/spec-driven-development/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/spec-driven-development/.claude-plugin/plugin.json)） |
 
 ### 🎨 Design
 
 | Plugin | 說明 | 內含技能 | 檔案連結 |
 | :--- | :--- | :--- | :--- |
-| **frontend-product-design** | 前端工程、UI 系統、視覺美感與產品設計等第三方技能。 | 19 個 | [plugin.json](./plugins/frontend-product-design/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/frontend-product-design/.claude-plugin/plugin.json)） |
-| **visual-content** | 影片、圖像等視覺內容製作第三方技能。 | 10 個 | [plugin.json](./plugins/visual-content/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/visual-content/.claude-plugin/plugin.json)） |
+| **frontend-product-design** | 前端工程、UI 系統、視覺美感與產品設計等第三方技能。 | 16 個 | [plugin.json](./plugins/frontend-product-design/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/frontend-product-design/.claude-plugin/plugin.json)） |
+| **visual-content** | 影片、圖像等視覺內容製作第三方技能。 | 7 個 | [plugin.json](./plugins/visual-content/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/visual-content/.claude-plugin/plugin.json)） |
 
 ### 🌱 Grow
 
 | Plugin | 說明 | 內含技能 | 檔案連結 |
 | :--- | :--- | :--- | :--- |
 | **career-productivity** | 職涯發展、求職與生活生產力等第三方技能。 | 5 個 | [plugin.json](./plugins/career-productivity/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/career-productivity/.claude-plugin/plugin.json)） |
-| **health-wellness** | 健身、營養與健康教育等第三方技能；非醫療照護。 | 7 個 | [plugin.json](./plugins/health-wellness/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/health-wellness/.claude-plugin/plugin.json)） |
+| **health-wellness** | 健身、營養與健康教育等第三方技能；非醫療照護。 | 5 個 | [plugin.json](./plugins/health-wellness/.codex-plugin/plugin.json)（同目錄下另有 [.claude-plugin/plugin.json](./plugins/health-wellness/.claude-plugin/plugin.json)） |
 
 ---
-*最後更新日期: 2026-07-17*
+*最後更新日期: 2026-12-21*

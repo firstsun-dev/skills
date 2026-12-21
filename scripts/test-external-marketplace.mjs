@@ -332,8 +332,8 @@ withFixture((root) => {
     total += skills.length;
   }
 
-  assert.equal(total, 86, `expected 86 total external skills across all plugins, found ${total}`);
-  assert.equal(allNames.size, 86, `expected 86 unique skill names, found ${allNames.size}`);
+  assert.equal(total, 73, `expected 73 total external skills across all plugins, found ${total}`);
+  assert.equal(allNames.size, 73, `expected 73 unique skill names, found ${allNames.size}`);
 }
 
 // --- Documentation contract: README.md and SKILLS_LIST.md describe the

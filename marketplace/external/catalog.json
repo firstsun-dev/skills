@@ -24,13 +24,12 @@
       "shortDescription": "Curated third-party skills for shipping and operating software.",
       "longDescription": "A collection of curated third-party skills covering code quality, DevOps, security, internationalization, and backend engineering practices for shipping and operating software.",
       "defaultPrompt": "Use the relevant Software Delivery skill for this task.",
-      "expectedSkillCount": 16,
+      "expectedSkillCount": 15,
       "sourceRoots": [
         "external/develop/code-quality",
         "external/develop/devops",
         "external/develop/security",
-        "external/develop/internationalization-i18n",
-        "external/develop/windmill-rust-backend"
+        "external/develop/internationalization-i18n"
       ]
     },
     {
@@ -42,7 +41,7 @@
       "shortDescription": "Reviewed third-party skills for spec-driven development workflows.",
       "longDescription": "A collection of reviewed third-party skills for the OpenSpec workflow: proposing, exploring, implementing, verifying, and archiving spec-driven changes.",
       "defaultPrompt": "Use the relevant Spec-Driven Development skill for this task.",
-      "expectedSkillCount": 16,
+      "expectedSkillCount": 12,
       "sourceRoots": ["external/develop/openspec"]
     },
     {
@@ -54,7 +53,7 @@
       "shortDescription": "Curated third-party skills for frontend and product design.",
       "longDescription": "A collection of curated third-party skills for frontend engineering, UI systems, visual taste, and product design craft.",
       "defaultPrompt": "Use the relevant Frontend & Product Design skill for this task.",
-      "expectedSkillCount": 19,
+      "expectedSkillCount": 16,
       "sourceRoots": ["external/develop/frontend"]
     },
     {
@@ -66,7 +65,7 @@
       "shortDescription": "Reviewed third-party skills for video and visual content creation.",
       "longDescription": "A collection of reviewed third-party skills for producing video, imagery, and other visual content assets.",
       "defaultPrompt": "Use the relevant Visual Content skill for this task.",
-      "expectedSkillCount": 10,
+      "expectedSkillCount": 7,
       "sourceRoots": ["external/video-design"]
     },
     {
@@ -90,7 +89,7 @@
       "shortDescription": "Reviewed third-party skills for general health and wellness education. Not medical care.",
       "longDescription": "A collection of reviewed third-party skills covering fitness, nutrition, and wellness education. This plugin provides general information only, is not medical care, and does not replace professional diagnosis or treatment.",
       "defaultPrompt": "Use the relevant Health & Wellness skill for this task. This is general information, not medical care.",
-      "expectedSkillCount": 7,
+      "expectedSkillCount": 5,
       "sourceRoots": ["external/health"]
     }
   ]
