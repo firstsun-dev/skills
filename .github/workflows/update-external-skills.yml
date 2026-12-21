@@ -199,7 +199,7 @@ jobs:
           echo "OK: external sources unchanged"
 
       - name: Open PR with updated skills
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
           # Only ever stage these six generated/tracked marketplace paths — regardless
