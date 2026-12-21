@@ -60,13 +60,13 @@ import {TransitionSeries} from '@remotion/transitions';
 
 <TransitionSeries>
   <TransitionSeries.Sequence durationInFrames={60}>
-    <SceneA />
+    <BuildingScene />
   </TransitionSeries.Sequence>
   <TransitionSeries.Overlay durationInFrames={30}>
     <LightLeakOverlay />
   </TransitionSeries.Overlay>
   <TransitionSeries.Sequence durationInFrames={60}>
-    <SceneB />
+    <LandscapeScene />
   </TransitionSeries.Sequence>
 </TransitionSeries>;
 ```
@@ -93,13 +93,11 @@ import {TransitionSeries} from '@remotion/transitions';
 The overlay component can also be used outside of `<TransitionSeries>` as a decorative layer in any composition:
 
 ```tsx
-import {AbsoluteFill} from 'remotion';
-
 const MyComp: React.FC = () => (
-  <AbsoluteFill>
+  <>
     <MyContent />
     <LightLeakOverlay seed={3} />
-  </AbsoluteFill>
+  </>
 );
 ```
 
