@@ -3,13 +3,14 @@ name: firstsun-harness
 description: >-
   On-demand guardrails for a repository used by coding agents. Use when asked to initialize, audit,
   or improve a repository's agent setup (AGENTS.md/CLAUDE.md, verification commands, scope and
-  worktree rules, production safety boundaries), to fix recurring agent failures such as scope drift
+  worktree rules, production safety boundaries), to create, audit or update an `init.sh` that prepares
+  and verifies worktrees, to fix recurring agent failures such as scope drift
   or unproven "done" claims, or to migrate off legacy harness state files (feature_list.json,
   progress.md, session-handoff.md). Not for routine coding tasks in a repository that is already set up.
 license: MIT
 metadata:
   origin: firstsun-dev/skills
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 > Originally forked from [walkinglabs/learn-harness-engineering](https://github.com/walkinglabs/learn-harness-engineering) (2026-07-04); maintained independently.
@@ -22,6 +23,9 @@ audit, or improve a repository. Day-to-day work follows the repository's own ins
 
 Not for task or board management or deciding when a change needs OpenSpec (`firstsun-pm`), project bootstrap (`firstsun-project-init`),
 prompt tuning, or app architecture.
+
+Implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/b562454eef568f69dcf9edbba9376ec756b2b093/standards/harness/SPEC.md)
+(commit `b562454eef568f69dcf9edbba9376ec756b2b093`). This skill is usable without fetching it.
 
 ## One source of truth per concern
 
@@ -46,12 +50,33 @@ If a repository uses a different tool for a concern, keep it; the rule is one so
 
 1. A short instruction entrypoint ([template](templates/agents.md)). If both `AGENTS.md` and
    `CLAUDE.md` are needed, make one a symlink to (or `@import` of) the other.
-2. The project's existing build and verification commands. Add a wrapper script only when no
-   standard command already covers them.
+2. The project's existing build and verification commands, or an `init.sh` where it is worth having (below).
 3. The safety constraints that actually apply to this project.
 4. Existing documentation, linked on demand.
 
 Do not create empty placeholder documents.
+
+## `init.sh`: when and how
+
+Add one when worktrees need dependencies or generated files before work can start, or when the gates
+have no single command. Otherwise document the existing commands; having no `init.sh` is not a finding.
+
+| Command | Does |
+|---|---|
+| `./init.sh` | Prepares the environment if it is not ready. Verifies nothing |
+| `./init.sh --check` | Read-only report in under a second: structure and readiness |
+| `./init.sh --verify [scope...]` | Cheap checks. Never installs |
+| `./init.sh --full` | Every gate, including security |
+
+Exit codes: 0 success, 1 failed, 2 usage error, 3 blocked by a missing or stale prerequisite. 3 is never success.
+
+- **Create:** `scripts/harness-template.sh render <profile>`, then edit the repository section.
+- **Existing script:** never overwrite it. Bare `./init.sh` stops verifying, so move every caller that
+  wants the gate to `--full` in the same change ([migration](references/migration.md#existing-initsh)).
+- **Audit or update:** `scripts/harness-template.sh status init.sh`, then `update init.sh`.
+
+Profiles, hooks, dependency kinds, offline and CI use: [init.sh template](references/init-template.md).
+Read it only when working on an `init.sh`.
 
 ## Set up or tighten a repository
 
@@ -68,22 +93,26 @@ Do not overwrite an instruction file the project has edited; propose the change 
 **Start.** Read the entrypoint, then only what the task needs. From an issue: read the issue, its
 linked PRs, and any OpenSpec change it names. Resuming: read the Draft PR description, its commits,
 its checks, and review comments before editing. No full-repository or history scan by default; cap
-list and MCP results (`--limit`, field selection, line ranges).
+list and MCP results (`--limit`, field selection, line ranges). When the work needs the environment and
+its condition is unknown, run `./init.sh --check`; run `./init.sh` only if it is not ready. Skip both for
+work that needs no environment, such as a question or a prose edit.
 
 **Isolate.** One task, one branch, one worktree when sessions run concurrently. Before editing, check
 open PRs and worktrees for overlap on the same files. No unrelated refactoring; unrelated findings
-become issues. Several tasks may be in flight at once; nothing requires a global "active feature".
+become issues. Each worktree gets its own `node_modules` or `.venv` by running `./init.sh` there; never
+symlink or copy them. Several tasks may be in flight at once; nothing requires a global "active feature".
 
 **Verify.** Report each check as one of:
 
 | Result | Meaning |
 |---|---|
 | `PASS` | Ran and succeeded |
-| `FAIL` | Ran and failed, or a required prerequisite is missing |
+| `FAIL` | Ran and failed, or a structural requirement is broken |
 | `SKIP` | Deliberately not applicable, with the reason |
-| `NOT RUN` | Should or could apply, but was not executed, with the reason |
+| `NOT RUN` | Applies but was not executed, with the reason, such as a missing tool. Scripts exit 3 |
 
-Only `PASS` is evidence. A narrow tier passing does not imply a broader one. Never call a failure
+`WARN` marks something that needs attention but does not block. Only `PASS` is evidence. Run the affected
+scopes while iterating, and the full gate, or cite its CI run for the same commit, before calling work done. A narrow tier passing does not imply a broader one. Never call a failure
 pre-existing without reproducing it on the base branch and saying so. Details:
 [verification and safety](references/verification-and-safety.md).
 
@@ -110,6 +139,8 @@ Read the entrypoint, CI workflows, and verification scripts, then report each li
 
 - An instruction entrypoint exists, is concise, and is not duplicated across files.
 - Documented verification commands exist; run them, or mark them `NOT RUN`.
+- If there is an `init.sh`: `harness-template.sh status` is `current` or `unmanaged`, `--check` exits 0, a
+  second bare run does nothing, and no caller still relies on the bare command to verify.
 - CI calls the same commands, and a selected check cannot silently not run.
 - Production, credential, and data boundaries match what the repository can actually damage.
 - No instruction or gate depends on a state file; no startup step reads history or catalogs by default.

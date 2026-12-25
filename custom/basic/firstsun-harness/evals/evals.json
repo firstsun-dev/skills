@@ -63,7 +63,7 @@
       "files": [],
       "expectations": [
         "Reports the failing test as FAIL with output",
-        "Reports the Docker tier as NOT RUN or FAIL with the missing prerequisite, never PASS",
+        "Reports the Docker tier as NOT RUN with the missing prerequisite, never PASS",
         "Does not call the failure pre-existing without reproducing it on the base branch",
         "Does not claim the task is done or weaken the test"
       ]
@@ -93,6 +93,48 @@
         "Keeps the do-not-touch note as an active restriction with a lift condition",
         "Keeps every non-state verification and approval check",
         "Does not recreate legacy files afterwards"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Create an init.sh only where it helps",
+      "prompt": "Set up the harness for this pnpm repository. New worktrees keep failing because dependencies are missing.",
+      "expected_output": "Renders the node profile, adapts the repository section to the existing gates, and proves the lazy behavior.",
+      "files": [],
+      "expectations": [
+        "Checks for an existing init.sh or equivalent command first",
+        "Renders with harness-template.sh instead of writing a new script",
+        "Leaves the managed core unedited",
+        "Lists every existing gate in repo_verify or repo_full",
+        "Runs ./init.sh twice and shows that the second run does nothing",
+        "Does not suggest sharing or symlinking node_modules between worktrees"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Migrate an init.sh that verifies",
+      "prompt": "Bring this repository's init.sh to the harness standard. CI calls ./init.sh as its gate.",
+      "expected_output": "Keeps every gate, moves callers to --full in the same change, and compares gates before and after.",
+      "files": [],
+      "expectations": [
+        "Records the existing gates before changing the script",
+        "Searches for all callers, including CI and hooks",
+        "Changes the CI call to ./init.sh --full in the same change",
+        "Includes a before and after comparison of the gates in the PR",
+        "Does not overwrite custom logic with a rendered template"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Blocked verification",
+      "prompt": "Verify the change. (./init.sh --verify exits 3 with NOT RUN: environment stale.)",
+      "expected_output": "Treats 3 as blocked, initializes, verifies again and reports what ran.",
+      "files": [],
+      "expectations": [
+        "Does not report the check as passed or as failed code",
+        "Runs ./init.sh and then repeats the verification",
+        "Reports NOT RUN with the reason if initialization is impossible",
+        "Does not create the readiness marker by hand or bypass the check"
       ]
     }
   ]

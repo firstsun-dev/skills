@@ -42,6 +42,27 @@ jobs:
       - name: Verify no committed drift in generated marketplace output
         run: node scripts/sync-external-marketplace.mjs --check
 
+      - name: Run every repository gate
+        run: ./init.sh --full
+
+  harness-templates-macos:
+    # The init.sh template must run with the bash 3.2 and BSD tools that macOS ships.
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Test the harness templates with the system bash
+        run: HARNESS_TEST_BASH=/bin/bash /bin/bash scripts/test-harness-templates.sh
+
   update:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -175,7 +196,7 @@ jobs:
         run: rm -rf .agents/skills .claude/skills
 
       - name: Verify repo structure (skill-manager flattened design)
-        run: ./init.sh
+        run: ./init.sh --full
 
       - name: Confirm external sources in skills-lock.json still point upstream
         run: |

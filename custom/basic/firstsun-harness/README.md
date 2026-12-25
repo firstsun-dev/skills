@@ -12,7 +12,19 @@ npx skills add firstsun-dev/skills --skill firstsun-harness
 
 ## Use
 
-Ask the agent to set up, audit, or migrate a repository. There are no scripts to install or maintain.
+Ask the agent to set up, audit, or migrate a repository.
+
+Where a repository benefits from an `init.sh`, the skill renders one from a versioned template. The
+result is a single file with no runtime dependency on this skill:
+
+```bash
+scripts/harness-template.sh render node > init.sh
+scripts/harness-template.sh status init.sh
+scripts/harness-template.sh update init.sh
+```
+
+It implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/b562454eef568f69dcf9edbba9376ec756b2b093/standards/harness/SPEC.md). See
+[references/init-template.md](references/init-template.md).
 
 ## Files
 
@@ -20,7 +32,9 @@ Ask the agent to set up, audit, or migrate a repository. There are no scripts to
 |---|---|
 | `SKILL.md` | Guardrails, audit checklist, workflow |
 | `templates/agents.md` | Instruction entrypoint template |
-| `references/` | Verification and safety; legacy migration |
+| `templates/init/` | `init.sh` template: managed core and profiles |
+| `scripts/harness-template.sh` | Render, inspect and update an `init.sh`; offline |
+| `references/` | `init.sh` template; verification and safety; migration |
 | `evals/evals.json` | Behavioral scenarios |
 
 ## Upgrading from 1.x

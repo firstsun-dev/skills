@@ -42,12 +42,20 @@ Do not load `archive/` by default.
 ## Verification
 
 ```bash
-./init.sh
+./init.sh --full
 ```
 
-`./init.sh` checks required files, marketplace parity and that every skill directory has a `SKILL.md`.
-It does not validate skill contents. Also:
+| Command | Covers |
+| --- | --- |
+| `./init.sh --check` | Read-only: required files, tracked symlinks, a `SKILL.md` in every skill directory |
+| `./init.sh --verify` | `--check` plus external marketplace parity |
+| `./init.sh --full` | `--verify` plus the marketplace contract tests and the harness template tests |
 
+Bare `./init.sh` only prepares an environment; this repository needs none, so it verifies nothing. Exit
+code 3 means a check could not run, not success. None of these validate skill contents. Also:
+
+- Changed `firstsun-harness/templates/init/core.sh`: raise its version, then run
+  `custom/basic/firstsun-harness/scripts/harness-template.sh stamp-core`, and `update init.sh` here.
 - Changed skills: run `/validate-skills` on them.
 - Quote `description` frontmatter that contains ` #` or `: `; confirm the parsed text is complete.
 - `SKILLS_LIST.md` links resolve.
