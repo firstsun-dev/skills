@@ -1,4 +1,6 @@
 # Repository section: Node with pnpm or npm (detected from the lockfile). Uses the scripts package.json defines.
+# run_script shows their output, also in CI. For a script that can print credentials, local configuration or remote data, use
+# run_script_private.
 HARNESS_REQUIRED=(AGENTS.md package.json)
 HARNESS_LOCAL_FILES=() # "<file>:<example>", such as ".env:.env.example"
 HARNESS_SCOPES="lint typecheck test"

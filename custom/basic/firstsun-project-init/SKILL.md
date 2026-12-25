@@ -72,9 +72,10 @@ placeholder documents.
 
 Add an `init.sh` only when worktrees need dependencies or generated files before work can start, or when
 the gates have no single command (Harness Standard HS-SCOPE-3). Then render it from the `firstsun-harness`
-template (`scripts/harness-template.sh render <profile>`) and fill in the repository section. Do not write
-one by hand, and never one that installs and runs every check on a bare call. If an `init.sh` exists,
-migrate it as that skill describes instead of overwriting it.
+template (`scripts/harness-template.sh render <profile>`) and fill in the repository section. Prefer
+the template; a hand-written script is fine when it conforms to the standard (HS-TPL-8). Never add one that
+installs and runs every check on a bare call. If an `init.sh` exists, migrate it as that skill describes
+instead of overwriting it.
 
 Task tracking belongs to GitHub Issues and the project board; use `firstsun-pm` when the project has
 work to track. Do not create issues just to complete initialization. Initialize OpenSpec (upstream

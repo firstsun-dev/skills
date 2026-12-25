@@ -23,7 +23,7 @@ scripts/harness-template.sh status init.sh
 scripts/harness-template.sh update init.sh
 ```
 
-It implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/b562454eef568f69dcf9edbba9376ec756b2b093/standards/harness/SPEC.md). See
+It implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/d8d40c9e29e72b8b50c571ceae70082840797858/standards/harness/SPEC.md). See
 [references/init-template.md](references/init-template.md).
 
 ## Files

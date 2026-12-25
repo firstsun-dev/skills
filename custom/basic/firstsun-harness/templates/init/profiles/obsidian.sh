@@ -17,7 +17,7 @@ check_manifest() {
 
 repo_verify() {
   case "$1" in
-    manifest) if command -v node >/dev/null; then run manifest check_manifest; else result "NOT RUN" manifest "node not found"; fi ;;
+    manifest) if command -v node >/dev/null; then run_shown manifest check_manifest; else result "NOT RUN" manifest "node not found"; fi ;;
     lint) run_script lint ;;
     typecheck) run_script typecheck type-check ;;
     test) run_script test ;;

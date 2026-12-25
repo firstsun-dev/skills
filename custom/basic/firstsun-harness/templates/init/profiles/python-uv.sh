@@ -4,11 +4,12 @@ HARNESS_REQUIRED=(AGENTS.md pyproject.toml)
 HARNESS_SCOPES="lint types test"
 HARNESS_DEFAULT_SCOPES="lint types"
 
-# tool_gate <label> <pattern in pyproject.toml> <config file> <command...>: run a tool the project configures.
+# tool_gate <label> <pattern in pyproject.toml> <config file> <command...>: run a tool the project configures. Its output is shown,
+# also in CI; use run instead of run_shown for a tool that can print credentials, local configuration or remote data.
 tool_gate() {
   local label="$1" pattern="$2" config="$3"
   shift 3
-  if grep -Eq "$pattern" pyproject.toml || [ -f "$config" ]; then run "$label" "$@"; else result SKIP "$label" "not configured"; fi
+  if grep -Eq "$pattern" pyproject.toml || [ -f "$config" ]; then run_shown "$label" "$@"; else result SKIP "$label" "not configured"; fi
 }
 
 repo_verify() {

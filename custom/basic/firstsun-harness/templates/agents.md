@@ -34,7 +34,7 @@ OpenSpec change. Resuming: the Draft PR, its commits, checks, and review comment
 <!-- With an init.sh: -->
 - `./init.sh --check` reports whether this worktree is ready; `./init.sh` prepares it. Neither verifies.
 - `./init.sh --verify [<scopes>]` runs cheap checks, `./init.sh --full` every gate. Exit code 3 means a
-  check could not run.
+  check could not run: run `./init.sh` first. Do not set `HARNESS_EXTERNAL_ENV` or create markers to get past it.
 - Run `./init.sh` in each worktree. Never symlink or copy dependency directories.
 
 <Which changes need which additional checks.>

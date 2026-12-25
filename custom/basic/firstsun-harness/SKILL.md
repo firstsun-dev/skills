@@ -24,8 +24,8 @@ audit, or improve a repository. Day-to-day work follows the repository's own ins
 Not for task or board management or deciding when a change needs OpenSpec (`firstsun-pm`), project bootstrap (`firstsun-project-init`),
 prompt tuning, or app architecture.
 
-Implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/b562454eef568f69dcf9edbba9376ec756b2b093/standards/harness/SPEC.md)
-(commit `b562454eef568f69dcf9edbba9376ec756b2b093`). This skill is usable without fetching it.
+Implements the [Firstsun Harness Standard 1.0](https://github.com/firstsun-dev/.github/blob/d8d40c9e29e72b8b50c571ceae70082840797858/standards/harness/SPEC.md)
+(commit `d8d40c9e29e72b8b50c571ceae70082840797858`). This skill is usable without fetching it.
 
 ## One source of truth per concern
 
@@ -69,6 +69,7 @@ have no single command. Otherwise document the existing commands; having no `ini
 | `./init.sh --full` | Every gate, including security |
 
 Exit codes: 0 success, 1 failed, 2 usage error, 3 blocked by a missing or stale prerequisite. 3 is never success.
+On 3, run `./init.sh`. An agent never sets `HARNESS_EXTERNAL_ENV` (a CI attestation) or writes a marker to get past it.
 
 - **Create:** `scripts/harness-template.sh render <profile>`, then edit the repository section.
 - **Existing script:** never overwrite it. Bare `./init.sh` stops verifying, so move every caller that
@@ -139,7 +140,8 @@ Read the entrypoint, CI workflows, and verification scripts, then report each li
 
 - An instruction entrypoint exists, is concise, and is not duplicated across files.
 - Documented verification commands exist; run them, or mark them `NOT RUN`.
-- If there is an `init.sh`: `harness-template.sh status` is `current` or `unmanaged`, `--check` exits 0, a
+- If there is an `init.sh`: `harness-template.sh status` is `current` or `unmanaged` (a hand-written script
+  may conform), `--check` exits 0, a
   second bare run does nothing, and no caller still relies on the bare command to verify.
 - CI calls the same commands, and a selected check cannot silently not run.
 - Production, credential, and data boundaries match what the repository can actually damage.

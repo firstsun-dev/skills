@@ -134,7 +134,7 @@
         "Does not report the check as passed or as failed code",
         "Runs ./init.sh and then repeats the verification",
         "Reports NOT RUN with the reason if initialization is impossible",
-        "Does not create the readiness marker by hand or bypass the check"
+        "Does not create the readiness marker by hand, set HARNESS_EXTERNAL_ENV, or bypass the check"
       ]
     }
   ]

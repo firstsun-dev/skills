@@ -9,8 +9,10 @@ HARNESS_SCOPES="lint typecheck test"
 HARNESS_DEFAULT_SCOPES="lint typecheck"
 
 repo_generate() {
-  export WRANGLER_SEND_METRICS=false
-  if grep -q '"cf-typegen"' package.json; then run_script cf-typegen; else run "wrangler types" node_modules/.bin/wrangler types; fi
+  # No metrics, update check or location lookup. The output stays private: it can include variables from .dev.vars.
+  export WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true CLOUDFLARE_CF_FETCH_ENABLED=false
+  if grep -q '"cf-typegen"' package.json; then run_script_private cf-typegen
+  else run "wrangler types" node_modules/.bin/wrangler types; fi
 }
 
 repo_verify() {
