@@ -1,3 +1,23 @@
+# Migration
+
+## Existing `init.sh`
+
+Follow the standard's [MIGRATION.md](https://github.com/firstsun-dev/.github/blob/d8d40c9e29e72b8b50c571ceae70082840797858/standards/harness/MIGRATION.md).
+In short, when it cannot be fetched:
+
+1. On the unmodified default branch, list every gate the script runs, with its result.
+2. Find every caller: `git grep -nE '(^|[^[:alnum:]_-])init\.sh'`, git hooks, package scripts, and
+   workflows in other repositories.
+3. Put installs and generators in the default mode, presence checks in `--check`, cheap checks in
+   `--verify`, everything else in `--full`. Keep existing flags as added flags.
+4. **In the same change**, move every caller that wants the gate to `--full`. Bare `./init.sh` no longer
+   verifies, so a forgotten caller stays green without checking anything.
+5. A CI job that installs by itself has no marker, so `--full` exits 3. Prefer `./init.sh` before it; otherwise
+   set `HARNESS_EXTERNAL_ENV: "1"` on the verification step only ([CI](init-template.md#ci)).
+6. Compare the gates before and after in the pull request, and confirm that a broken gate still fails CI.
+
+Use [the template](init-template.md), or keep a hand-written script that conforms.
+
 # Migrating from the legacy harness
 
 Legacy artifacts: `feature_list.json`, `progress.md`, `session-handoff.md`, monthly progress

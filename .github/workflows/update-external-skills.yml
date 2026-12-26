@@ -17,12 +17,12 @@ concurrency:
 
 jobs:
   verify-marketplace:
-    # Pure verification of whatever is already committed: runs the generator's own
-    # contract tests, then `sync-external-marketplace.mjs --check` against the
-    # committed output (no --write first, unlike the `update` job below) so a
-    # manually hand-edited generated file (e.g. .claude-plugin/marketplace.json or
-    # something under plugins/) actually fails CI instead of silently drifting
-    # until the next weekly sync overwrites it.
+    # Pure verification of whatever is already committed. `./init.sh --full` runs the
+    # marketplace contract tests and `sync-external-marketplace.mjs --check` against the
+    # committed output (no --write first, unlike the `update` job below) so a manually
+    # hand-edited generated file (e.g. .claude-plugin/marketplace.json or something under
+    # plugins/) actually fails CI instead of silently drifting until the next weekly sync
+    # overwrites it. It also runs the structure checks and the harness template tests.
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -36,11 +36,52 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Run external marketplace contract tests
-        run: node scripts/test-external-marketplace.mjs
+      - name: Run every repository gate
+        run: ./init.sh --full
 
-      - name: Verify no committed drift in generated marketplace output
-        run: node scripts/sync-external-marketplace.mjs --check
+  harness-changes:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Detect changes to the harness template
+        id: diff
+        # HEAD is the merge commit of a pull request, so HEAD^1 is its base. A push may hold several commits: always test it.
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- \
+            custom/basic/firstsun-harness scripts/test-harness-templates.sh init.sh .github/workflows/update-external-skills.yml
+          then echo "changed=false" >>"$GITHUB_OUTPUT"
+          else echo "changed=true" >>"$GITHUB_OUTPUT"
+          fi
+
+  harness-templates-macos:
+    # The init.sh template must run with the bash 3.2 and BSD tools that macOS ships.
+    # Runs unless the change is known to be unrelated, so a failed detection cannot hide it.
+    needs: harness-changes
+    if: >-
+      always() && (github.event_name == 'push' || github.event_name == 'pull_request')
+      && needs.harness-changes.outputs.changed != 'false'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Test the harness templates with the system bash
+        run: HARNESS_TEST_BASH=/bin/bash /bin/bash scripts/test-harness-templates.sh
 
   update:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
@@ -138,9 +179,6 @@ jobs:
       - name: Refresh portable external marketplace plugins
         run: node scripts/sync-external-marketplace.mjs
 
-      - name: Verify external marketplace parity
-        run: node scripts/sync-external-marketplace.mjs --check
-
       - name: Force-restore upstream source/sourceType/skillPath from the pre-run snapshot
         run: |
           set -e
@@ -174,8 +212,9 @@ jobs:
       - name: Clean up local agent install artifacts (gitignored, not part of the PR)
         run: rm -rf .agents/skills .claude/skills
 
+      # Includes external marketplace parity; the steps since the refresh touch nothing it reads.
       - name: Verify repo structure (skill-manager flattened design)
-        run: ./init.sh
+        run: ./init.sh --full
 
       - name: Confirm external sources in skills-lock.json still point upstream
         run: |

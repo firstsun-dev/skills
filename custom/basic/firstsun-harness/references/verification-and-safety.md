@@ -6,7 +6,8 @@
   entrypoint developers run.
 - State which changes require which tier (for example: fast checks always; integration for the
   areas touched).
-- A missing tool, image, or credential for a required check is `FAIL` or `NOT RUN`, never `PASS`.
+- A missing tool, image, or credential for a required check is `NOT RUN`, never `PASS`; a script
+  exits 3 for it, and CI must fail on 3 as well.
 - An exit code hidden by a pipe, `|| true`, or a truncated log is not evidence. Check the status.
 - Flaky: rerun, and report both the failure and the rerun. A green rerun does not erase the first.
 - Pre-existing: reproduce on a clean base checkout, report it, and ask before proceeding past it.
