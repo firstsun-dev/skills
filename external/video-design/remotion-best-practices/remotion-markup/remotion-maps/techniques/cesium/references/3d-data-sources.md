@@ -7,11 +7,10 @@ Use MapTiler for both layers:
 - `terrain-quantized-mesh-v2`: elevation encoded as Cesium quantized-mesh terrain.
 - `satellite-v2`: raster satellite imagery draped on that mesh.
 
-CesiumJS renders the layers; it does not supply the data. Set `REMOTION_MAPTILER_KEY`.
+CesiumJS renders the layers. MapTiler supplies the data. Replace `YOUR_API_KEY` in
+both `api.maptiler.com` URLs in `../assets/CesiumFlythrough.tsx` with a MapTiler key.
 
-Create a key:
-
-- https://cloud.maptiler.com/account/keys/
+If the user needs a key, direct them to their [MapTiler account](https://cloud.maptiler.com/account/keys/).
 
 Official documentation:
 
@@ -21,15 +20,13 @@ Official documentation:
 ## City
 
 Use Google Photorealistic 3D Tiles. Google supplies one high-resolution 3D mesh already textured
-with imagery. Disable the Cesium globe and do not add MapTiler terrain or satellite beneath it. Set
-`REMOTION_GOOGLE_MAPS_API_KEY`.
+with imagery. Disable the Cesium globe and do not add MapTiler terrain or satellite beneath it.
+Replace `YOUR_API_KEY` in the `tile.googleapis.com` URL in
+`../assets/CesiumFlythrough.tsx` with a Google Map Tiles API key.
 
-Create and configure a key:
-
-- https://developers.google.com/maps/documentation/tile/get-api-key
-
-Enable the Map Tiles API in a billing-enabled Google Cloud project and restrict the key to that API.
-The application restriction must permit the local headless Remotion request.
+If the user needs a key, ask them to enable the Map Tiles API in a billing-enabled Google Cloud project.
+They can create a key under **Google Maps Platform → Keys & Credentials** and restrict it to the Map Tiles API.
+The application restriction must allow requests from the local headless Remotion browser.
 
 Official documentation:
 
