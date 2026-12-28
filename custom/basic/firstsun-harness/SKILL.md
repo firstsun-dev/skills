@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   origin: firstsun-dev/skills
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 > Originally forked from [walkinglabs/learn-harness-engineering](https://github.com/walkinglabs/learn-harness-engineering) (2026-07-04); maintained independently.

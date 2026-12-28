@@ -25,7 +25,7 @@ and follow [migration](migration.md#existing-initsh).
 | `infra` | Terraform (`fmt`, `validate`, no backend) and Ansible syntax checks where playbooks exist |
 | `docs` | No environment; you add the checks |
 
-The core body is the same for every profile; the ID in its opening line, such as `node@1.1.0`, names the profile. A profile is a starting point. Edit the repository section above the `# >>>` line freely: delete what does not apply and name every
+The core body is the same for every profile; the ID in its opening line, such as `node@1.2.0`, names the profile. A profile is a starting point. Edit the repository section above the `# >>>` line freely: delete what does not apply and name every
 gate the repository already has. Never edit the managed core below it.
 
 ## Repository section
@@ -53,7 +53,7 @@ hide an earlier failure.
 
 ```bash
 repo_full() {
-  run_script build                                   # a package.json script; SKIP when not defined
+  run_script build                                   # a package.json script; FAIL when not defined
   run_shown_in api "api tests" .venv/bin/pytest      # from a subdirectory
   if need_history "secret scan"; then run "secret scan" gitleaks git --redact; fi
 }
@@ -64,12 +64,15 @@ repo_full() {
 | Runner | Output |
 |---|---|
 | `run`, `run_in <dir>`, `run_script_private` | Sensitive, the default. Never printed, not even in CI or with `HARNESS_VERBOSE=1`. After a local failure it stays in a private file whose path is printed; CI keeps nothing |
-| `run_shown`, `run_shown_in <dir>`, `run_script` | Ordinary. Shown on failure, and always in CI or with `HARNESS_VERBOSE=1`. The command line is printed too |
+| `run_shown`, `run_shown_in <dir>`, `run_script`, `run_script_optional` | Ordinary. Shown on failure, and always in CI or with `HARNESS_VERBOSE=1`. The command line is printed too |
 
 Use a `shown` runner only when the tool cannot print credentials, machine-local configuration or remote data: linters, type checks, unit
 tests. Installs, Terraform, secret scanners, and generators that read `.env` stay with `run`. Never pass a secret as an argument. The
 profiles use `run_script` for lint, type check, test and build; change that if one of your scripts prints sensitive data.
 
+- `run_script` and `run_script_private` take a script name and its aliases, and are `FAIL` when `package.json` defines none of them.
+  Delete the checks the repository does not have. Use `run_script_optional`, which is `SKIP`, only for a script that is not a gate. To
+  pass arguments, write `run_shown lint pnpm run lint --max-warnings=0`.
 - A bare command in a hook is not recorded and its output is discarded. For a pipeline or several commands, use a script file or
   `run label sh -c '...'` with `set -e`.
 - Do not call a runner or `result` in a subshell or pipe, such as `(cd api && run ...)`; the script stops with `FAIL`. Use `run_in`.
@@ -151,6 +154,9 @@ recorded backend in spite of `-backend=false`. `TF_CLI_CONFIG_FILE` and `TF_PLUG
 - **Editing a manifest** makes the environment stale, so `--verify` exits 3 until `./init.sh` has run again.
 - **Worktrees:** run `./init.sh` in each one. Never symlink or copy `node_modules` or `.venv`; the package manager's cache is already shared.
 - **Python:** the script never downloads one, and never touches a `.venv` that uv did not create. It prints what to do instead.
+
+**Updating from core 1.1.0:** a script that was `SKIP` because `package.json` does not define it is now `FAIL`. Delete that line from the
+repository section, or use `run_script_optional`. The update does not change that section.
 
 ## CI
 
