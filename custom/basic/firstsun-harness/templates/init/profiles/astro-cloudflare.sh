@@ -15,6 +15,7 @@ repo_generate() {
   else run "wrangler types" node_modules/.bin/wrangler types; fi
 }
 
+# A script that is not defined is FAIL: delete the checks this repository does not have.
 repo_verify() {
   case "$1" in
     lint) run_script lint ;;

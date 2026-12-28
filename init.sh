@@ -28,10 +28,10 @@ repo_full() {
   run_shown "harness template tests" scripts/test-harness-templates.sh
 }
 
-# >>> firstsun-harness core docs@1.1.0 sha256:875d01dea60d6ebd298953a65ca5fef86c7ced142a87684271fb52f9e384c8ff >>>
+# >>> firstsun-harness core docs@1.2.0 sha256:03f844d1c1d7d0c89af895730330a4927e2a17c6c3728f8393ae08e95eb04423 >>>
 # Implements Firstsun Harness Standard 1.0. Do not edit: put repository-specific code above this block.
-# Everything prefixed _h_/_H_ is private. For hooks: run, run_in, run_shown, run_shown_in, run_script, run_script_private, result,
-# require_path, require_env, need_history, need_network.
+# Everything prefixed _h_/_H_ is private. For hooks: run, run_in, run_shown, run_shown_in, run_script, run_script_private,
+# run_script_optional, result, require_path, require_env, need_history, need_network.
 set +e -u -o pipefail
 unset IFS
 _H_SPEC=1.0 _H_TAB=$'\t' _H_NL=$'\n' _H_CR=$'\r'
@@ -108,13 +108,15 @@ _h_exec() {
   esac
 }
 
-# run_script <name> [alias...]: run_shown the first of these scripts that package.json defines; SKIP when it defines none.
-# run_script_private: the same with run, for a script that can print sensitive data.
-run_script() { _h_script run_shown "$@"; }
-run_script_private() { _h_script run "$@"; }
+# run_script <name> [alias...]: run_shown the first of these scripts that package.json defines; FAIL when it defines none, so that a
+# renamed or removed gate cannot disappear. run_script_optional: SKIP instead, for a script that is not a gate of this repository.
+# run_script_private: run_script with run, for a script that can print sensitive data.
+run_script() { _h_script FAIL run_shown "$@"; }
+run_script_optional() { _h_script SKIP run_shown "$@"; }
+run_script_private() { _h_script FAIL run "$@"; }
 _h_script() {
-  local name runner="$1" first="$2" pm=npm
-  shift
+  local name missing="$1" runner="$2" first="$3" pm=npm
+  shift 2
   case " $_H_KINDS " in *" pnpm "*) pm=pnpm ;; esac
   if ! command -v node >/dev/null 2>&1; then result "NOT RUN" "$first" "node not found"; return 3; fi
   for name in "$@"; do
@@ -126,7 +128,8 @@ _h_script() {
       *) result FAIL "$first" "cannot read package.json"; return 1 ;;
     esac
   done
-  result SKIP "$first" "package.json defines no such script"
+  if [ "$missing" = SKIP ]; then result SKIP "$first" "package.json defines no such script"; return; fi
+  result FAIL "$first" "package.json defines no such script; define it, or remove this check from init.sh if it is not a gate here"; return 1
 }
 
 # require_path <path>: structural requirement, for repo_check.

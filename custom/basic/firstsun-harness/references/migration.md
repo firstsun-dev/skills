@@ -14,7 +14,8 @@ In short, when it cannot be fetched:
    verifies, so a forgotten caller stays green without checking anything.
 5. A CI job that installs by itself has no marker, so `--full` exits 3. Prefer `./init.sh` before it; otherwise
    set `HARNESS_EXTERNAL_ENV: "1"` on the verification step only ([CI](init-template.md#ci)).
-6. Compare the gates before and after in the pull request, and confirm that a broken gate still fails CI.
+6. Compare the gates before and after in the pull request, and confirm that a broken gate still fails CI. A gate of the old script
+   that now reports `SKIP` is lost, not migrated: remove one of its scripts in a throwaway clone and confirm that `--full` fails.
 
 Use [the template](init-template.md), or keep a hand-written script that conforms.
 

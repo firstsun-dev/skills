@@ -126,7 +126,7 @@ new() {
 }
 new_node() { # new_node <directory> [profile] [lockfile]
   new "$1" "${2:-node}"
-  echo '{"name":"x","scripts":{"lint":"echo linted","test":"echo tested","build":"echo built"},"devDependencies":{"a":"1"}}' >package.json
+  echo '{"name":"x","scripts":{"lint":"echo linted","typecheck":"echo typed","test":"echo tested","build":"echo built"},"devDependencies":{"a":"1"}}' >package.json
   echo lock >"${3:-pnpm-lock.yaml}"
   commit
 }
@@ -150,7 +150,6 @@ test_cold_warm() {
   try "from another directory" 0 "ready" sh -c "cd / && '$SH' '$PWD/init.sh'"
   try "verify" 0 "PASS lint: succeeded" init --verify
   lacks "verify default scopes only" "PASS test"
-  try "an undefined script is reported" 0 "SKIP typecheck" init --verify typecheck
   try "full" 0 "PASS build" init --full
   if grep -q 'PASS lint' "$OUT" && grep -q 'PASS test' "$OUT"; then ok; else bad "full is a superset"; fi
   not_called "full does not install" "$installers (install|ci)"
@@ -183,7 +182,7 @@ test_invalidation() {
   try "unpinned manager: check does not claim ready" 0 "WARN pnpm environment: unverified" init --check
   not_called "unpinned manager: check does not query it" "$managers"
   stale "package manager version" "pnpm install"
-  echo '{"packageManager":"pnpm@10.1.0","dependencies":{}}' >package.json; stale "a new pin" "pnpm install"
+  echo '{"packageManager":"pnpm@10.1.0","scripts":{"lint":"true","typecheck":"true"},"dependencies":{}}' >package.json; stale "a new pin" "pnpm install"
   marker="$(cat node_modules/.harness-ready)"; printf '%s\n' "${marker%%$'\n'*}" >node_modules/.harness-ready
   stale "truncated marker" "pnpm install"
   STUB_PM=10.2.0 try "pinned manager" 0 "ready, nothing to do" init
@@ -516,15 +515,35 @@ test_profiles() {
     try "$profile parses" 0 "" "$SH" -n "$WORK/rendered/$profile.sh"
     try "$profile is current" 0 "current $profile@" "$SH" "$skill/scripts/harness-template.sh" status "$WORK/rendered/$profile.sh"
   done
+  # A gate whose script was renamed or removed must fail, not disappear.
+  for profile in node astro-cloudflare obsidian; do
+    for script in lint typecheck test build; do
+      new_node "$G/no-$profile-$script" "$profile"
+      : >worker-configuration.d.ts
+      echo '{"id":"x","name":"X","version":"1.0.1","minAppVersion":"1.0.0"}' >manifest.json
+      echo '{"1.0.1":"1.0.0"}' >versions.json
+      echo '{"version":"1.0.1","scripts":{"cf-typegen":"true","lint":"true","typecheck":"true","test":"true","build":"true"},"devDependencies":{}}' |
+        sed "s/\"$script\"/\"renamed-$script\"/" >package.json
+      init >/dev/null
+      if [ "$profile $script" = "obsidian typecheck" ]; then
+        try "$profile: without $script" 0 "SKIP $script: package.json defines no such script" init --full
+      else try "$profile: without $script" 1 "FAIL $script: package.json defines no such script" init --full; fi
+    done
+  done
+  new_node "$G/alias"
+  sed 's/"typecheck"/"check-types"/' package.json >p && mv p package.json; init >/dev/null
+  try "an alias satisfies the gate" 0 "PASS check-types" init --full
+
   new "$G/docs" docs; echo x >README.md
   try "docs: no check yet" 3 "NOT RUN docs" init --verify
 
   new_node "$G/obsidian" obsidian
   echo '{"id":"x","name":"X","version":"1.0.1","minAppVersion":"1.0.0"}' >manifest.json
   echo '{"1.0.1":"1.0.0"}' >versions.json
-  echo '{"version":"1.0.1","scripts":{"build":"true"},"devDependencies":{}}' >package.json
+  echo '{"version":"1.0.1","scripts":{"lint":"true","test":"true","build":"true"},"devDependencies":{}}' >package.json
   init >/dev/null
   try "obsidian: consistent" 0 "PASS manifest" init --verify
+  if grep -q "SKIP typecheck: package.json defines no such script" "$OUT"; then ok; else bad "obsidian: optional type check"; fi
   echo '{"version":"1.0.2","scripts":{"build":"false"},"devDependencies":{}}' >package.json; init >/dev/null
   try "obsidian: version mismatch" 1 "versions differ: manifest.json 1.0.1, package.json 1.0.2" init --verify manifest
   try "obsidian: failing build" 1 "FAIL build" init --full
