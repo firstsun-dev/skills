@@ -1,4 +1,4 @@
-# >>> firstsun-harness core shared@1.2.0 sha256:03f844d1c1d7d0c89af895730330a4927e2a17c6c3728f8393ae08e95eb04423 >>>
+# >>> firstsun-harness core shared@1.3.0 sha256:2a13565bd3657302cbc0fab659c623c05f9443b5da7b1e322131a6ea12ada428 >>>
 # Implements Firstsun Harness Standard 1.0. Do not edit: put repository-specific code above this block.
 # Everything prefixed _h_/_H_ is private. For hooks: run, run_in, run_shown, run_shown_in, run_script, run_script_private,
 # run_script_optional, result, require_path, require_env, need_history, need_network.
@@ -6,7 +6,7 @@ set +e -u -o pipefail
 unset IFS
 _H_SPEC=1.0 _H_TAB=$'\t' _H_NL=$'\n' _H_CR=$'\r'
 _H_MODE="" _H_FAILS=0 _H_BLOCKED=0 _H_RESULTS=0 _H_DONE=0 _H_INSTALLING=0 _H_KINDS="" _H_KIND_ERROR=""
-_H_LOG="" _H_LOG_SHOWN=0 _H_LABEL="" _H_AGAIN=./init.sh
+_H_LOG="" _H_HINT="" _H_LOG_SHOWN=0 _H_LABEL="" _H_AGAIN=./init.sh
 
 # --- results ----------------------------------------------------------------------------------------------------------------
 
@@ -44,6 +44,25 @@ _h_log() {
 }
 _h_show_log() { cat "$_H_LOG"; [ -z "$(tail -c 1 "$_H_LOG")" ] || echo; } >&3
 
+# _h_hint <log>: set _H_HINT to a likely cause of a withheld failure. The output is sensitive, so nothing of it is quoted: the text is
+# one of the constants below, or the names of files that git tracks and the last lines mention.
+_h_hint() {
+  local pattern text files
+  _H_HINT=""
+  while IFS='|' read -r text pattern; do
+    if LC_ALL=C grep -Eq -e "$pattern" "$1"; then _H_HINT="; likely cause: $text"; return; fi
+  done <<'HINTS'
+the lockfile does not match the manifest; update it with the package manager and commit it|ERR_PNPM_OUTDATED_LOCKFILE|npm ci. can only install|lockfile .*needs to be updated
+a package is not in the local cache and the run is offline|ERR_PNPM_NO_OFFLINE|ENOTCACHED|network was disabled
+the registry refused the credentials or access (401 or 403)|ERR_PNPM_FETCH_40[13]|code E40[13]|40[13] (Unauthorized|Forbidden)
+a host could not be reached; check the network, proxy or allowed hosts|ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ERR_PNPM_META_FETCH_FAIL|[Cc]ould not resolve host|dns error|tunneling socket
+the disk is full|ENOSPC|[Nn]o space left on device
+the process ran out of memory|heap out of memory|Cannot allocate memory
+HINTS
+  files="$(tail -n 40 "$1" | LC_ALL=C grep -oF -f <(git ls-files 2>/dev/null | grep '/.*[.]') 2>/dev/null | awk '!seen[$0]++ && n++ < 3 { printf "%s%s", (n > 1 ? ", " : ""), $0 }')"
+  [ -z "$files" ] || _H_HINT="; its last lines mention $files"
+}
+
 # _h_exec <shown: 0|1> <directory> <label> <command> [arg...]
 _h_exec() {
   local shown="$1" dir="$2" label="$3" rc start="$SECONDS" note again="$_H_AGAIN"
@@ -69,12 +88,14 @@ _h_exec() {
       [ "$dir" = . ] || again="cd $(printf '%q' "$dir") && $again"
     fi
   else note="output withheld, it may hold secrets; ${_H_LOG:+see $_H_LOG}"; [ -n "$_H_LOG" ] || note="${note}no log is kept"; fi
+  _H_HINT=""
+  if [ "$shown" = 0 ] && [ "$rc" -ne 0 ] && [ -n "$_H_LOG" ]; then _h_hint "$_H_LOG"; fi
   if [ -n "$_H_LOG" ] && { [ "$shown" = 1 ] || [ "$rc" -eq 0 ]; }; then rm -f "$_H_LOG"; fi
   _H_LOG="" _H_LABEL=""
   case "$rc" in
     0) result PASS "$label" "succeeded ($((SECONDS - start))s)" ;;
     127) result "NOT RUN" "$label" "a command it needs was not found (status 127; $note); reproduce: $again"; return 3 ;;
-    *) result FAIL "$label" "status $rc ($note); reproduce: $again"; return 1 ;;
+    *) result FAIL "$label" "status $rc ($note)$_H_HINT; reproduce: $again"; return 1 ;;
   esac
 }
 
@@ -517,8 +538,17 @@ _h_verify() { # _h_verify <scope...>
   _h_environment || return
   if [ $# -eq 0 ]; then _h_gate repo_verify; fi
   for scope in "$@"; do _h_gate repo_verify "$scope"; done
-  [ "$_H_MODE" = full ] || return
+  if [ "$_H_MODE" = verify ]; then _h_uncovered "$@"; return; fi
   if declare -F repo_full >/dev/null; then _h_gate repo_full; else result SKIP full "no gates beyond --verify"; fi
+}
+
+_h_uncovered() { # _h_uncovered <scope...>: name the gates of --full that this --verify did not run (HS-OUT-2)
+  local scope missing=""
+  if [ $# -gt 0 ]; then
+    for scope in ${HARNESS_SCOPES:-}; do case " $* " in *" $scope "*) ;; *) missing="$missing, $scope" ;; esac; done
+  fi
+  if declare -F repo_full >/dev/null; then missing="$missing, the gates only --full has"; fi
+  [ -z "$missing" ] || result SKIP "other gates" "not run: ${missing#, }; run ./init.sh --full before calling the change complete"
 }
 
 _h_usage() {

@@ -25,7 +25,7 @@ and follow [migration](migration.md#existing-initsh).
 | `infra` | Terraform (`fmt`, `validate`, no backend) and Ansible syntax checks where playbooks exist |
 | `docs` | No environment; you add the checks |
 
-The core body is the same for every profile; the ID in its opening line, such as `node@1.2.0`, names the profile. A profile is a starting point. Edit the repository section above the `# >>>` line freely: delete what does not apply and name every
+The core body is the same for every profile; the ID in its opening line, such as `node@1.3.0`, names the profile. A profile is a starting point. Edit the repository section above the `# >>>` line freely: delete what does not apply and name every
 gate the repository already has. Never edit the managed core below it.
 
 ## Repository section
@@ -63,7 +63,7 @@ repo_full() {
 
 | Runner | Output |
 |---|---|
-| `run`, `run_in <dir>`, `run_script_private` | Sensitive, the default. Never printed, not even in CI or with `HARNESS_VERBOSE=1`. After a local failure it stays in a private file whose path is printed; CI keeps nothing |
+| `run`, `run_in <dir>`, `run_script_private` | Sensitive, the default. Never printed, not even in CI or with `HARNESS_VERBOSE=1`. After a local failure it stays in a private file whose path is printed, with a likely cause if the script recognizes one; CI keeps nothing |
 | `run_shown`, `run_shown_in <dir>`, `run_script`, `run_script_optional` | Ordinary. Shown on failure, and always in CI or with `HARNESS_VERBOSE=1`. The command line is printed too |
 
 Use a `shown` runner only when the tool cannot print credentials, machine-local configuration or remote data: linters, type checks, unit
@@ -76,6 +76,7 @@ profiles use `run_script` for lint, type check, test and build; change that if o
 - A bare command in a hook is not recorded and its output is discarded. For a pipeline or several commands, use a script file or
   `run label sh -c '...'` with `set -e`.
 - Do not call a runner or `result` in a subshell or pipe, such as `(cd api && run ...)`; the script stops with `FAIL`. Use `run_in`.
+- `--verify` ends with a `SKIP other gates` line that names what only `--full` would have run.
 - A hook that reports nothing is `NOT RUN`, and one that returns non-zero without a result is `FAIL`.
 - `need_history <label>` and `need_network <label>` report `NOT RUN` on a shallow clone or with `HARNESS_OFFLINE=1`. A hook that uses the
   network must call `need_network` first, also in `repo_generate`.
