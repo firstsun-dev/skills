@@ -557,6 +557,27 @@ test_profiles() {
   try "python: full" 0 "PASS pytest" init --full
   not_called "python: verification does not sync" "$installers"
 
+  new "$G/unittest" python-uv
+  echo '[project]' >pyproject.toml; : >uv.lock
+  init >/dev/null
+  printf '#!/bin/sh\necho "python $*" >>"$STUB_LOG"\nexit "${STUB_TESTS:-0}"\n' >"$G/python"; chmod +x "$G/python"; ln -sf "$G/python" .venv/bin/python
+  try "python: no tests" 0 "SKIP tests: no test files found" init --verify test
+  echo 'def test_x(): pass' >test_x.py
+  try "python: tests without a runner" 1 "FAIL tests: there are test files" init --full
+  echo 'class T(unittest.TestCase): pass' >test_x.py
+  try "python: unittest at the root" 0 "PASS unittest" init --full
+  called "python: unittest at the root" "python -m unittest discover -s ."
+  mkdir tests; mv test_x.py tests/
+  try "python: unittest directory" 0 "PASS unittest" init --verify test
+  called "python: unittest directory" "python -m unittest discover -s tests"
+  not_called "python: unittest directory" "-t"
+  : >tests/__init__.py
+  try "python: unittest package" 0 "PASS unittest" init --verify test
+  called "python: unittest package" "python -m unittest discover -s tests -t ."
+  STUB_TESTS=1 try "python: failing unittest" 1 "FAIL unittest" init --full
+  printf '[project]\n[tool.pytest.ini_options]\n' >pyproject.toml; init >/dev/null
+  try "python: pytest is preferred" 3 "NOT RUN pytest: .venv/bin/pytest not found" init --verify test
+
   new "$G/tf" infra
   echo 'resource "x" "y" {}' >main.tf
   try "infra: no requirements" 0 "initialized" init

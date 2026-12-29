@@ -21,7 +21,7 @@ and follow [migration](migration.md#existing-initsh).
 | `node` | pnpm or npm, detected from the lockfile; runs the scripts `package.json` defines |
 | `astro-cloudflare` | `node` plus `wrangler types` as a declared generated output |
 | `obsidian` | `node` plus manifest, package and `versions.json` consistency |
-| `python-uv` | uv; runs ruff, mypy, pyright and pytest where configured |
+| `python-uv` | uv; runs ruff, mypy and pyright where configured, and pytest or unittest tests. Test files that no runner covers are `FAIL` |
 | `infra` | Terraform (`fmt`, `validate`, no backend) and Ansible syntax checks where playbooks exist |
 | `docs` | No environment; you add the checks |
 
