@@ -150,8 +150,11 @@ test_cold_warm() {
   try "from another directory" 0 "ready" sh -c "cd / && '$SH' '$PWD/init.sh'"
   try "verify" 0 "PASS lint: succeeded" init --verify
   lacks "verify default scopes only" "PASS test"
+  if grep -q "SKIP other gates: not run: test, the gates only --full has; run ./init.sh --full" "$OUT"; then ok; else bad "verify names what it did not run"; fi
+  try "one scope" 0 "not run: lint, typecheck, the gates only --full has" init --verify test
   try "full" 0 "PASS build" init --full
   if grep -q 'PASS lint' "$OUT" && grep -q 'PASS test' "$OUT"; then ok; else bad "full is a superset"; fi
+  lacks "full leaves nothing out" "other gates"
   not_called "full does not install" "$installers (install|ci)"
   rm node_modules/.harness-ready
   try "deleting the marker forces a run" 0 "initialized" init
@@ -253,6 +256,20 @@ test_failure() {
   if grep -q "stub: install broke" "$log"; then ok; else bad "the private log is readable"; fi
   case "$(ls -l "$log")" in -rw-------*) ok ;; *) bad "log mode: $(ls -l "$log")" ;; esac
   rm -f "$log"
+  lacks "an unknown failure gets no hint" "likely cause"
+  hint() { # hint <text in the log> <expected cause>
+    STUB_FAIL=1 STUB_SECRET="$1 hunter2" try "hint: $1" 1 "likely cause: $2" init
+    lacks "hint: $1" "hunter2"; rm -f "$TMPDIR"/harness.*
+  }
+  hint "ERR_PNPM_OUTDATED_LOCKFILE" "the lockfile does not match"
+  hint "getaddrinfo ENOTFOUND registry.invalid" "a host could not be reached"
+  hint "npm error code E401" "the registry refused"
+  hint "ERR_PNPM_NO_OFFLINE_TARBALL" "a package is not in the local cache"
+  hint "ENOSPC" "the disk is full"
+  mkdir -p src; echo x >src/tracked.ts; echo x >src/other.ts; git add src/tracked.ts
+  STUB_FAIL=1 STUB_SECRET="hunter2/src/tracked.ts:3:hunter2 src/other.ts" try "hint: tracked file" 1 "its last lines mention src/tracked.ts; reproduce" init
+  lacks "hint: only tracked names" "hunter2"; lacks "hint: only tracked names" "other.ts"
+  rm -f "$TMPDIR"/harness.*
   try "after a failure" 3 "NOT RUN pnpm environment: stale" init --verify
   not_called "blocked verify runs nothing" "$installers"
   try "after a failure, full" 3 "run ./init.sh" init --full
