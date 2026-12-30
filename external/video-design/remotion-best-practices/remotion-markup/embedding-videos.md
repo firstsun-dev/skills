@@ -38,7 +38,7 @@ Remote URLs are also supported:
 
 ## Trimming
 
-Use `trimBefore` and `trimAfter` to remove portions of the video. Values are in seconds.
+Use `trimBefore` to skip the beginning of the video and `durationInFrames` to end it early. Values are in frames.
 
 ```tsx
 const { fps } = useVideoConfig();
@@ -47,25 +47,23 @@ return (
   <Video
     src={staticFile("video.mp4")}
     trimBefore={2 * fps} // Skip the first 2 seconds
-    trimAfter={10 * fps} // End at the 10 second mark
+    durationInFrames={8 * fps} // Play 8 seconds, until the 10 second mark
   />
 );
 ```
 
 ## Delaying
 
-Wrap the video in a `<Sequence>` to delay when it appears:
+Set `from` directly on `<Video>` to delay when it appears:
 
 ```tsx
-import { Sequence, staticFile } from "remotion";
+import { staticFile, useVideoConfig } from "remotion";
 import { Video } from "@remotion/media";
 
 const { fps } = useVideoConfig();
 
 return (
-  <Sequence from={1 * fps}>
-    <Video src={staticFile("video.mp4")} />
-  </Sequence>
+  <Video from={fps} src={staticFile("video.mp4")} />
 );
 ```
 
@@ -97,22 +95,27 @@ Set a static volume (0 to 1):
 <Video src={staticFile("video.mp4")} volume={0.5} />
 ```
 
-Or use a callback for dynamic volume based on the current frame:
+Use `useCurrentFrame()` and `interpolate()` for keyframed volume:
 
 ```tsx
-import { interpolate } from "remotion";
+import { Video } from "@remotion/media";
+import { interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
+const frame = useCurrentFrame();
 const { fps } = useVideoConfig();
 
 return (
   <Video
     src={staticFile("video.mp4")}
-    volume={(f) =>
-      interpolate(f, [0, 1 * fps], [0, 1], { extrapolateRight: "clamp" })
-    }
+    volume={interpolate(frame, [0, 1 * fps], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    })}
   />
 );
 ```
+
+With Studio interactivity enabled, these keyframes can be edited and are shown as a volume curve in the timeline.
 
 Use `muted` to silence the video entirely:
 
@@ -131,6 +134,8 @@ Use `playbackRate` to change the playback speed:
 <Video src={staticFile("video.mp4")} playbackRate={0.5} />
 ```
 
+For [speed ramps](timing-props.md#speed-ramps), pass a callback such as `playbackRate={(f) => interpolate(f, [0, 60], [0.5, 2], {extrapolateRight: "clamp"})}`.
+Import `interpolate` from `remotion`. Add `preservePitch` if you want to keep the original pitch as the speed changes.
 Reverse playback is not supported.
 
 ## Looping
@@ -141,17 +146,19 @@ Use `loop` to loop the video indefinitely:
 <Video src={staticFile("video.mp4")} loop />
 ```
 
-Use `loopVolumeCurveBehavior` to control how the frame count behaves when looping:
-
-- `"repeat"`: Frame count resets to 0 each loop (for `volume` callback)
-- `"extend"`: Frame count continues incrementing
-
 ```tsx
+import { Video } from "@remotion/media";
+import { interpolate, staticFile, useCurrentFrame } from "remotion";
+
+const frame = useCurrentFrame();
+
 <Video
   src={staticFile("video.mp4")}
   loop
-  loopVolumeCurveBehavior="extend"
-  volume={(f) => interpolate(f, [0, 300], [1, 0])} // Fade out over multiple loops
+  volume={interpolate(frame, [0, 300], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  })}
 />
 ```
 
@@ -170,4 +177,5 @@ Use `toneFrequency` to adjust the pitch without affecting speed. Values range fr
 />
 ```
 
-Pitch shifting only works during server-side rendering, not in the Remotion Studio preview or in the `<Player />`.
+To [change pitch over time](https://www.remotion.dev/docs/speed-ramps#change-pitch-independently), pass a callback such as `toneFrequency={(f) => interpolate(f, [0, 60], [1, 1.5], {extrapolateRight: "clamp"})}`.
+Use the callback's local frame.
