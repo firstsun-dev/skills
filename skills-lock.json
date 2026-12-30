@@ -30,12 +30,6 @@
       "computedHash": "b95dc657c5dd79caf7340ee6dead6faf2ce2d1cc613352a027fa8993966b41b7",
       "skillPath": "skills/brainstorming/SKILL.md"
     },
-    "brandkit": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "b63012f3c3d21197e0185d3e9cc7ec40c589fb10e0b5a32a561739de31aa3f20",
-      "skillPath": "skills/brandkit/SKILL.md"
-    },
     "chart-visualization": {
       "source": "antvis/chart-visualization-skills",
       "sourceType": "github",
@@ -65,12 +59,6 @@
       "computedHash": "6aaa421d1d8a091d8064e7e67c8008aaebf50fe45d2969d8d1317692dc1e57b7",
       "skillPath": "Skills/critical-thinking-logical-reasoning/SKILL.md"
     },
-    "design-taste-frontend": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "6d838b246d0e35d0b53f4f23f98ba7a1dd561937e64f7d0c7553b0928e376c3e",
-      "skillPath": "skills/taste-skill/SKILL.md"
-    },
     "design-taste-frontend-v1": {
       "source": "leonxlnx/taste-skill",
       "sourceType": "github",
@@ -94,12 +82,6 @@
       "sourceType": "github",
       "computedHash": "ee53d65b163cd7eb953a930c95841cfe398cc2c0bd24c06508bbaa07c432be35",
       "skillPath": "skills/documentation-writer/SKILL.md"
-    },
-    "draft-openspec-docs": {
-      "source": "fission-ai/openspec",
-      "sourceType": "github",
-      "computedHash": "513e4c906c9dc72b1f1163bd65ef1aadb95c57f66d020c47e174f9df9ebeb102",
-      "skillPath": ".agents/skills/draft-openspec-docs/SKILL.md"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -177,12 +159,6 @@
       "sourceType": "local",
       "computedHash": "79ca691e3031fd1496cb2e03e779d26f69e4718c945a71b8841ff4a2a684f878"
     },
-    "healthkit": {
-      "source": "dpearson2699/swift-ios-skills",
-      "sourceType": "github",
-      "computedHash": "e1c858dde1ba454360059c541f5d9f86a053dab0d340faae033c05c10c2be423",
-      "skillPath": "skills/healthkit/SKILL.md"
-    },
     "high-end-visual-design": {
       "source": "leonxlnx/taste-skill",
       "sourceType": "github",
@@ -194,24 +170,6 @@
       "sourceType": "github",
       "computedHash": "f54b2bae3289389055e09d4e5c3d8daf6ac1e7b0f68e1fcede34edcff1c5c752",
       "skillPath": "skills/hyperframes-animation/SKILL.md"
-    },
-    "image-to-code": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "58517b03b2a01f4c9ba65861559d03df931400871bbc200978c975b24bb92c73",
-      "skillPath": "skills/image-to-code-skill/SKILL.md"
-    },
-    "imagegen-frontend-mobile": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "9ab7f4f6ce66a3cff02bbf5894e5bd5af50bf5d6ef0adffdc88e8fab772fe44f",
-      "skillPath": "skills/imagegen-frontend-mobile/SKILL.md"
-    },
-    "imagegen-frontend-web": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "computedHash": "65f5ae59fa317567809438310b1c54f78cd133426deb43e4d3d4ca4c8f541628",
-      "skillPath": "skills/imagegen-frontend-web/SKILL.md"
     },
     "industrial-brutalist-ui": {
       "source": "leonxlnx/taste-skill",
@@ -373,18 +331,6 @@
       "computedHash": "b405eee0e0e80fc243f731d9aa368bca307e356db7e6157d27101d369dac6726",
       "skillPath": "skills/redesign-skill/SKILL.md"
     },
-    "release-openspec": {
-      "source": "fission-ai/openspec",
-      "sourceType": "github",
-      "computedHash": "e3768c54337700d2c3cbc1fe18c85c85330c507a41dd964e95ee545989f11459",
-      "skillPath": ".agents/skills/release-openspec/SKILL.md"
-    },
-    "rem-sleep": {
-      "source": "stewnight/rem-sleep-skill",
-      "sourceType": "github",
-      "computedHash": "c48104572deb339a1d90cedf38d37848095d4e55edce519a2a54d0745656a759",
-      "skillPath": "SKILL.md"
-    },
     "remotion": {
       "source": "google-labs-code/stitch-skills",
       "sourceType": "github",
@@ -419,12 +365,6 @@
       "source": "./external/think/decision-management",
       "sourceType": "local",
       "computedHash": "51f3470b01755c970bd2661a4aff8414262f10e5f84a235316c6c0b23e66f13c"
-    },
-    "rust-backend": {
-      "source": "windmill-labs/windmill",
-      "sourceType": "github",
-      "computedHash": "21b0db25d8f764f1dc63a39e18f19e21c8fb68a0acd56ea80d30b70df226b859",
-      "skillPath": ".agents/skills/rust-backend/SKILL.md"
     },
     "secret-scanning": {
       "source": "github/awesome-copilot",
@@ -474,12 +414,6 @@
       "computedHash": "37ad72564c908b09bcccc8a34087bef06b12b4c38dc68d76cddba5afc588bd92",
       "skillPath": "tailored-resume-generator/SKILL.md"
     },
-    "tailwind-css-patterns": {
-      "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "github",
-      "computedHash": "6092620c3af955a46ea2b94ca8a40197ac8392e6bbdc8c7515659328b186c770",
-      "skillPath": "plugins/developer-kit-typescript/skills/tailwind-css-patterns/SKILL.md"
-    },
     "terraform-engineer": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
@@ -516,12 +450,6 @@
       "computedHash": "451c3cb0e335a2a9a6a1beaa54c22decbdb942f4104ae3d7b6d1979114986d79",
       "skillPath": "skills/react-best-practices/SKILL.md"
     },
-    "verify-openspec-docs": {
-      "source": "fission-ai/openspec",
-      "sourceType": "github",
-      "computedHash": "27b98112acc464a2717553072c6fb0745dc6f6442808583c476e68dd8fdc3621",
-      "skillPath": ".agents/skills/verify-openspec-docs/SKILL.md"
-    },
     "visual-design-foundations": {
       "source": "wshobson/agents",
       "sourceType": "github",
@@ -545,12 +473,6 @@
       "sourceType": "github",
       "computedHash": "b87eddc73b6f759bafb4956bbe69838a961e0fd927145f612c4694d2cc65e07a",
       "skillPath": "skills/write-coding-standards-from-file/SKILL.md"
-    },
-    "write-openspec-docs": {
-      "source": "fission-ai/openspec",
-      "sourceType": "github",
-      "computedHash": "857cf2af1379042b248ef2e55148a8d7034b69a72db2b46203ce372bbba3ad96",
-      "skillPath": ".agents/skills/write-openspec-docs/SKILL.md"
     }
   }
 }

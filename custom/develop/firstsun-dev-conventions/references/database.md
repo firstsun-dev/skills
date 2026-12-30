@@ -22,14 +22,15 @@ All DB mutations go through Astro Actions in `src/actions/index.ts`. Never write
 if (!runtime?.env?.DB) return { count: 0 };
 ```
 
-**2. Wrap in try/catch** — read operations return a fallback on error, write operations may throw:
+**2. Wrap in try/catch** — read operations return a fallback on error, write operations throw `ActionError`:
 ```ts
 try {
   const result = await db.select()...get();
   return result || { likes: 0, views: 0 };
 } catch (error) {
   console.error("D1 Error:", error);
-  return { likes: 0, views: 0 }; // reads: fallback. writes: throw instead.
+  return { likes: 0, views: 0 }; // reads: fallback
+  // writes: throw new ActionError({ code: "INTERNAL_SERVER_ERROR" });
 }
 ```
 
